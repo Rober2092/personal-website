@@ -23,6 +23,7 @@ const en = {
     backHome: 'Back to the main site',
     tagline: 'Business apps, automation and AI on Microsoft 365 and Azure.',
     iconCredit: 'Brain icon by Icons8',
+    backToTop: 'Back to top',
     openDentalNav: 'Open Dental',
     openDentalLink: 'For Open Dental practices',
   },

@@ -619,6 +619,32 @@ const HomePage = () => {
   );
 };
 
+// ---- back to top --------------------------------------------------------
+
+const BackToTop = () => {
+  const { t } = useSite();
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 600);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  if (!show) return null;
+  const toTop = () => {
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  };
+  return (
+    <button type="button" onClick={toTop} aria-label={t.ui.backToTop} title={t.ui.backToTop}
+      className="fixed bottom-5 right-5 z-50 grid h-12 w-12 place-items-center rounded-full border-2 border-card/80 bg-ink text-card shadow-[0_10px_30px_-8px_rgba(14,23,38,0.6)] transition-colors hover:bg-accent sm:bottom-7 sm:right-7">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 16V4M4.5 9.5L10 4l5.5 5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+};
+
 // ---- the site ----------------------------------------------------------
 
 const Site = () => {
@@ -641,6 +667,7 @@ const Site = () => {
       <Nav />
       {dental ? <DentalPage /> : <HomePage />}
       <Footer />
+      <BackToTop />
     </Ctx.Provider>
   );
 };

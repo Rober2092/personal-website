@@ -23,6 +23,7 @@ const es = {
     backHome: 'Volver al sitio principal',
     tagline: 'Aplicaciones de negocio, automatización e IA en Microsoft 365 y Azure.',
     iconCredit: 'Ícono de cerebro por Icons8',
+    backToTop: 'Volver arriba',
     openDentalNav: 'Open Dental',
     openDentalLink: 'Para consultorios con Open Dental',
   },
