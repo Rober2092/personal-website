@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  ::selection {
+    background: #d9480f;
+    color: #fffdf8;
+  }
+  :focus-visible {
+    outline: 2px solid #d9480f;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-accent;
+  }
+  .h-display {
+    @apply font-display font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-card hover:bg-accentDark;
+  }
+  .btn-ghost {
+    @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-card;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-card px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none;
+  }
+  .chip {
+    @apply rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide;
+  }
+}
+
+/* the small moving dot on the hero diagram's connectors */
+@keyframes travel {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(26px); opacity: 0; }
+}
+.pulse-dot {
+  animation: travel 2.4s ease-in-out infinite;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.7s ease-out both; }
+.rise-2 { animation: rise 0.7s 0.12s ease-out both; }
+.rise-3 { animation: rise 0.7s 0.24s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pulse-dot, .rise, .rise-2, .rise-3 { animation: none; }
+}

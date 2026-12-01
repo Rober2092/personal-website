@@ -1,33 +1,26 @@
 module.exports = {
-  darkMode: 'class', // Enable dark mode
-  purge: ['./src/**/*.{js,jsx,ts,tsx}', './public/index.html'],
+  content: ['./src/**/*.{js,jsx,ts,tsx}', './public/index.html'],
   theme: {
     extend: {
       colors: {
+        ink: '#0e1726',
+        paper: '#f6f3ec',
+        card: '#fffdf8',
+        line: '#ddd6c7',
+        muted: '#566070',
+        accent: '#d9480f',
+        accentDark: '#b63a0a',
+        // used by the previous design in src/components
         primary: '#0a192f',
         secondary: '#8892b0',
-        accent: '#64ffda',
       },
       fontFamily: {
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
         raleway: ['Raleway', 'sans-serif'],
       },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: 0, transform: 'translateY(20px)' },
-          '100%': { opacity: 1, transform: 'translateY(0)' },
-        },
-      },
-      animation: {
-        fadeIn: 'fadeIn 1s ease-out forwards',
-      },
-    },
-  },
-  variants: {
-    extend: {
-      opacity: ['group-hover'],
-      transform: ['group-hover'],
     },
   },
   plugins: [],
 };
-
