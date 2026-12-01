@@ -22,6 +22,7 @@ const es = {
     trademark: 'Los nombres de productos son marcas de sus dueños. Sin afiliación con Microsoft ni Open Dental.',
     backHome: 'Volver al sitio principal',
     tagline: 'Aplicaciones de negocio, automatización e IA en Microsoft 365 y Azure.',
+    iconCredit: 'Ícono de cerebro por Icons8',
     openDentalNav: 'Open Dental',
     openDentalLink: 'Para consultorios con Open Dental',
   },

@@ -546,6 +546,7 @@ const Footer = () => {
           <Mark light />
           <p className="mt-3 text-sm text-card/55">{t.ui.tagline}</p>
           <p className="mt-2 text-xs text-card/35">{t.ui.trademark}</p>
+          <p className="mt-1 text-xs text-card/35"><a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-card/70">{t.ui.iconCredit}</a></p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-card/70">
           <a href={company.dentalPath} className="hover:text-card">{t.ui.openDentalLink}</a>
