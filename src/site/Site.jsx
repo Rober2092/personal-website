@@ -321,8 +321,8 @@ const Work = ({ head, items }) => {
             </div>
             <dl className="grid grid-cols-2 gap-px bg-line">
               {lead.metrics.map((m) => (
-                <div key={m.label} className="flex flex-col justify-end bg-paper p-7 sm:p-9">
-                  <dt className="font-display text-5xl font-semibold tracking-tight lg:text-[3.4rem]">{m.figure}</dt>
+                <div key={m.label} className="flex flex-col justify-end bg-paper p-5 sm:p-9">
+                  <dt className="font-display text-[1.7rem] font-semibold tracking-tight sm:text-5xl lg:text-[3.4rem]">{m.figure}</dt>
                   <dd className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{m.label}</dd>
                 </div>
               ))}
