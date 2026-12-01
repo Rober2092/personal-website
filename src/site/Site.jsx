@@ -54,8 +54,8 @@ const ProofStrip = ({ items }) => (
   <div className="border-t border-line bg-card">
     <dl className="wrap grid grid-cols-2 lg:grid-cols-4">
       {items.map((p, i) => (
-        <div key={p.label} className={`py-7 pr-6 ${i > 0 ? 'lg:border-l lg:border-line lg:pl-8' : ''} ${i % 2 === 1 ? 'border-l border-line pl-5 lg:pl-8' : ''}`}>
-          <dt className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{p.figure}</dt>
+        <div key={p.label} className={`min-w-0 py-7 pr-3 sm:pr-6 ${i > 0 ? 'lg:border-l lg:border-line lg:pl-8' : ''} ${i % 2 === 1 ? 'border-l border-line pl-4 sm:pl-5 lg:pl-8' : ''}`}>
+          <dt className="font-display text-[clamp(1.2rem,6vw,1.875rem)] font-semibold tracking-tight sm:text-4xl">{p.figure}</dt>
           <dd className="mt-2 text-sm leading-snug text-muted">{p.label}</dd>
         </div>
       ))}
@@ -72,7 +72,7 @@ const Nav = () => {
   const links = t.nav.map((n) => ({ ...n, href: home + n.href }));
   const LangButton = ({ className }) => (
     <button type="button" onClick={() => setLang(other)} lang={other} aria-label={t.ui.switchTo}
-      className={`rounded-full border border-line px-3 py-1.5 font-mono text-xs tracking-wide text-muted transition-colors hover:border-ink hover:text-ink ${className || ''}`}>
+      className={`min-h-[40px] min-w-[44px] rounded-full border border-line px-3 py-1.5 font-mono text-xs tracking-wide text-muted transition-colors hover:border-ink hover:text-ink xl:min-h-0 ${className || ''}`}>
       {t.ui.switchCode}
     </button>
   );
@@ -93,7 +93,7 @@ const Nav = () => {
         </nav>
         <div className="flex items-center gap-2 xl:hidden">
           <LangButton />
-          <button type="button" className="rounded-md border border-line px-3 py-2 text-sm" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
+          <button type="button" className="min-h-[40px] rounded-md border border-line px-3.5 py-2 text-sm" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
             {open ? t.ui.close : t.ui.menu}
           </button>
         </div>
@@ -102,7 +102,7 @@ const Nav = () => {
         <nav id="mobile-nav" className="border-t border-line bg-paper xl:hidden" aria-label="Mobile">
           <div className="wrap flex flex-col py-3">
             {[...links, { label: t.ui.openDentalLink, href: company.dentalPath }, { label: t.ui.bookCall, href: `${home}#contact` }].map((n) => (
-              <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-line/60 py-3 text-base last:border-0">{n.label}</a>
+              <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-line/60 py-3.5 text-base last:border-0">{n.label}</a>
             ))}
           </div>
         </nav>
@@ -143,7 +143,7 @@ const Diagram = () => {
   const { t } = useSite();
   const d = t.hero.diagram;
   return (
-    <div className="rise-3 relative">
+    <div className="rise-3 relative min-w-0">
       <div className="absolute -inset-3 -z-10 rounded-3xl border border-dashed border-line" aria-hidden="true" />
       <div className="rounded-2xl border border-line bg-paper p-4 shadow-[0_24px_60px_-30px_rgba(14,23,38,0.35)] sm:p-5">
         <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{d.caption}</p>
@@ -160,11 +160,11 @@ const Diagram = () => {
 const Hero = () => {
   const { t } = useSite();
   return (
-    <section id="top" className="border-b border-line">
+    <section id="top" className="overflow-x-clip border-b border-line">
       <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
-        <div>
+        <div className="min-w-0">
           <p className="eyebrow rise">{t.hero.eyebrow}</p>
-          <h1 className="h-display rise mt-5 text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.2rem]">{t.hero.title}</h1>
+          <h1 className="h-display rise mt-5 text-[clamp(1.9rem,10vw,2.6rem)] leading-[1.04] sm:text-6xl lg:text-[4.2rem]">{t.hero.title}</h1>
           <p className="rise-2 mt-6 max-w-xl text-lg leading-relaxed text-muted">{t.hero.body}</p>
           <div className="rise-2 mt-8 flex flex-wrap gap-3">
             <a href="#contact" className="btn-primary">{t.ui.bookCall} <Arrow /></a>
@@ -321,8 +321,8 @@ const Work = ({ head, items }) => {
             </div>
             <dl className="grid grid-cols-2 gap-px bg-line">
               {lead.metrics.map((m) => (
-                <div key={m.label} className="flex flex-col justify-end bg-paper p-5 sm:p-9">
-                  <dt className="font-display text-[1.7rem] font-semibold tracking-tight sm:text-5xl lg:text-[3.4rem]">{m.figure}</dt>
+                <div key={m.label} className="flex min-w-0 flex-col justify-end bg-paper p-4 sm:p-9">
+                  <dt className="font-display text-[clamp(1.3rem,6.6vw,1.7rem)] font-semibold tracking-tight sm:text-5xl lg:text-[2.6rem] xl:text-[3.4rem]">{m.figure}</dt>
                   <dd className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{m.label}</dd>
                 </div>
               ))}
@@ -569,7 +569,7 @@ const DentalPage = () => {
         <div className="wrap py-16 lg:py-24">
           <a href="/" className="font-mono text-xs text-muted hover:text-ink">← {t.ui.backHome}</a>
           <p className="eyebrow rise mt-8">{d.eyebrow}</p>
-          <h1 className="h-display rise mt-5 max-w-4xl text-[2.4rem] leading-[1.05] sm:text-6xl">{d.title}</h1>
+          <h1 className="h-display rise mt-5 max-w-4xl text-[clamp(1.8rem,9.5vw,2.4rem)] leading-[1.05] sm:text-6xl">{d.title}</h1>
           <p className="rise-2 mt-6 max-w-2xl text-lg leading-relaxed text-muted">{d.body}</p>
           <div className="rise-2 mt-8 flex flex-wrap gap-3">
             <a href="#contact" className="btn-primary">{t.ui.bookCall} <Arrow /></a>
